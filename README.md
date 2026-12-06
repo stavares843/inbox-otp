@@ -34,8 +34,10 @@ this package.
 ## Install
 
 ```sh
-npm install --save-dev inbox-otp
+npm install --save-dev github:stavares843/inbox-otp
 ```
+
+Not on npm yet: the first npm release is on December 8, 2026.
 
 Node 20 or later. `@playwright/test`, `cypress` and `imapflow` are optional peer
 dependencies: install the ones you use. The core has no dependencies.
