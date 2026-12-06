@@ -30,7 +30,7 @@ function fakeImap(mails: Mail[]) {
     async search(query) {
       calls.push(`search ${JSON.stringify(query)}`);
       const to = query['to'] as string | undefined;
-      return mails.filter((m) => !to || m.to.includes(to)).map((m) => m.uid);
+      return mails.filter((m) => !to || m.to.toLowerCase().includes(to.toLowerCase())).map((m) => m.uid);
     },
     async *fetch(range) {
       for (const m of mails.filter((x) => range.includes(x.uid))) {
@@ -69,6 +69,17 @@ test('list, get and clear through one connection each, released and logged out',
   expect(fake.calls).toContain('search {"to":"test-user@inbox.test"}');
   expect(fake.calls).toContain('delete 7');
   expect(fake.calls.filter((c) => c === 'release')).toHaveLength(3);
+  expect(fake.open()).toBe(0);
+});
+
+test('clear deletes the exact address only, as SEARCH TO matches substrings', async () => {
+  const mail = (uid: number, to: string): Mail => ({ uid, to, subject: 'x', source: Buffer.from('Subject: x\r\n\r\nx'), internalDate: new Date() });
+  const mails = [mail(1, 'user@inbox.test'), mail(2, 'admin-user@inbox.test')];
+  const fake = fakeImap(mails);
+  await imap({ client: fake.client }).clear({ to: 'User@inbox.test' });
+  expect(mails.map((x) => x.to)).toEqual(['admin-user@inbox.test']);
+  await imap({ client: fake.client }).clear({ to: 'user@inbox.test' });
+  expect(fake.calls.filter((c) => c.startsWith('delete'))).toEqual(['delete 1']);
   expect(fake.open()).toBe(0);
 });
 

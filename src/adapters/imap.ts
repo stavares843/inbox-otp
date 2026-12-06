@@ -85,30 +85,28 @@ export function imap(options: ImapOptions): MailAdapter {
     }
   }
 
-  const find = async (client: ImapClient, to?: string) => {
-    const uids = await client.search(to ? { to } : { all: true }, { uid: true });
-    return (uids || []).slice(-limit);
+  const search = async (client: ImapClient, to?: string) => (await client.search(to ? { to } : { all: true }, { uid: true })) || [];
+
+  const summaries = async (client: ImapClient, uids: number[]) => {
+    const out: MessageSummary[] = [];
+    if (!uids.length) return out;
+    for await (const m of client.fetch(uids, { uid: true, envelope: true, internalDate: true }, { uid: true })) {
+      const e = m.envelope ?? {};
+      out.push({
+        id: String(m.uid),
+        from: addresses(e.from)[0] ?? '',
+        to: [...addresses(e.to), ...addresses(e.cc), ...addresses(e.bcc)],
+        subject: e.subject ?? '',
+        date: new Date(m.internalDate ?? 0),
+      });
+    }
+    return out;
   };
 
   return {
     name: `IMAP ${options.host ?? '(custom client)'}/${mailbox}`,
     list(filter = {}): Promise<MessageSummary[]> {
-      return session(async (client) => {
-        const uids = await find(client, filter.to);
-        const out: MessageSummary[] = [];
-        if (!uids.length) return out;
-        for await (const m of client.fetch(uids, { uid: true, envelope: true, internalDate: true }, { uid: true })) {
-          const e = m.envelope ?? {};
-          out.push({
-            id: String(m.uid),
-            from: addresses(e.from)[0] ?? '',
-            to: [...addresses(e.to), ...addresses(e.cc), ...addresses(e.bcc)],
-            subject: e.subject ?? '',
-            date: new Date(m.internalDate ?? 0),
-          });
-        }
-        return out;
-      });
+      return session(async (client) => summaries(client, (await search(client, filter.to)).slice(-limit)));
     },
     get(id: string): Promise<Message> {
       return session(async (client) => {
@@ -128,8 +126,11 @@ export function imap(options: ImapOptions): MailAdapter {
     },
     clear(filter = {}): Promise<void> {
       return session(async (client) => {
-        const uids = await client.search(filter.to ? { to: filter.to } : { all: true }, { uid: true });
-        if (uids && uids.length) await client.messageDelete(uids, { uid: true });
+        let uids = await search(client, filter.to);
+        const to = filter.to?.toLowerCase();
+        // SEARCH TO matches substrings, so keep the messages actually sent to the address.
+        if (to) uids = (await summaries(client, uids)).filter((m) => m.to.some((a) => a.toLowerCase() === to)).map((m) => Number(m.id));
+        if (uids.length) await client.messageDelete(uids, { uid: true });
       });
     },
   };
