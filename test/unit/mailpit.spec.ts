@@ -77,6 +77,15 @@ test('basic auth and extra headers are sent', async () => {
   expect(fake.requests[0]!.headers['x-test']).toBe('1');
 });
 
+test('credentials in the url are sent as basic auth and kept out of the name and errors', async () => {
+  const url = fake.url.replace('http://', 'http://ci:s%40cret@');
+  const adapter = mailpit({ url });
+  await adapter.list();
+  expect(fake.requests[0]!.headers['authorization']).toBe('Basic ' + Buffer.from('ci:s@cret').toString('base64'));
+  expect(adapter.name).toBe(`Mailpit at ${fake.url}`);
+  expect(String(await adapter.get('missing').catch((e: Error) => e))).not.toContain('cret');
+});
+
 test('MAILPIT_URL is the default url', async () => {
   process.env.MAILPIT_URL = fake.url;
   try {

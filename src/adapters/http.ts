@@ -13,10 +13,20 @@ export interface HttpClient {
   send(method: string, path: string, body?: unknown): Promise<void>;
 }
 
+// fetch refuses a URL with credentials, and the URL appears in errors, so they move to the auth option.
+function splitCredentials(url: string): { url: string; auth?: HttpAdapterOptions['auth'] } {
+  const m = /^([a-z][a-z0-9+.-]*:\/\/)([^/@]*)@/i.exec(url);
+  if (!m) return { url };
+  const [user = '', pass = ''] = m[2]!.split(/:(.*)/s);
+  return { url: m[1] + url.slice(m[0].length), auth: { username: decodeURIComponent(user), password: decodeURIComponent(pass) } };
+}
+
 export function httpClient(name: string, url: string, options: HttpAdapterOptions): HttpClient {
-  const base = url.replace(/\/+$/, '');
+  const split = splitCredentials(url);
+  const base = split.url.replace(/\/+$/, '');
+  const auth = options.auth ?? split.auth;
   const headers: Record<string, string> = { accept: 'application/json', ...options.headers };
-  if (options.auth) headers['authorization'] = 'Basic ' + btoa(`${options.auth.username}:${options.auth.password}`);
+  if (auth) headers['authorization'] = 'Basic ' + btoa(`${auth.username}:${auth.password}`);
 
   async function request(method: string, path: string, body?: unknown): Promise<Response> {
     let res: Response;

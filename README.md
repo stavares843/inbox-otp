@@ -225,7 +225,8 @@ object of that shape as `adapter` to read from somewhere else.
 | `mailhog({ url?, auth?, headers? })` | `GET /api/v2/search?kind=to`, `GET /api/v1/messages/{id}` | Default `url` is `MAILHOG_URL`, then `http://localhost:8025`. Parses the raw MIME source. [API v2](https://github.com/mailhog/MailHog/blob/master/docs/APIv2.md) |
 | `imap({ host, port?, secure?, auth, mailbox?, limit?, client? })` | IMAP `SEARCH TO`, `FETCH` | Needs `npm install --save-dev imapflow`. Port 993 with TLS by default, `INBOX` by default. One connection per call. |
 
-`auth: { username, password }` sends basic auth, for a Mailpit started with
+`auth: { username, password }`, or credentials in the URL (`http://user:pass@host:8025`,
+also in `MAILPIT_URL`), sends basic auth, for a Mailpit started with
 `--ui-auth-file`.
 
 ## Limits
