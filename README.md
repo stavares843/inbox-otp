@@ -4,6 +4,8 @@ Free, local email testing for end-to-end tests. Wait for the sign-in, password
 reset or verification email a test triggered, then pull the one-time code or
 the link out of it.
 
+![Terminal animation of inbox-otp running](https://raw.githubusercontent.com/stavares843/inbox-otp/main/docs/inbox-otp.gif)
+
 ```js
 const inbox = createInbox();                    // test-lq3x9k-4f8a2c@inbox.test
 await page.getByLabel('Email').fill(inbox.address);
