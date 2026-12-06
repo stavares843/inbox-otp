@@ -27,6 +27,16 @@ test('quoted-printable: soft breaks, =3D and UTF-8 bytes', () => {
   expect(m.html).toContain('<a href="https://example.app/auth/magic?token=');
 });
 
+test('CRLF line endings, as mail arrives over SMTP, parse like the LF corpus', () => {
+  for (const name of ['multipart-qp-magic-link.eml', 'tracked-reset.eml', 'thin-space-entities.eml']) {
+    const lf = eml(name);
+    const crlf = parseMessage(Buffer.from(lf.toString('latin1').replace(/\n/g, '\r\n'), 'latin1'));
+    const { headers: _h, ...want } = parseMessage(lf);
+    const { headers: _c, ...got } = crlf;
+    expect({ ...got, text: got.text.replace(/\r\n/g, '\n'), html: got.html.replace(/\r\n/g, '\n') }).toEqual(want);
+  }
+});
+
 test('nested multipart, windows-1252 and a skipped attachment', () => {
   const m = load('receipt-with-pin.eml');
   expect(m.text).toContain('Wireless headphones      €99.00');
