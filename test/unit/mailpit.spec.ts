@@ -120,6 +120,13 @@ test('waitForMessage with since ignores older mail and returns the newest match'
   );
 });
 
+test('waitForMessage skips mail to an address that only contains the one asked for', async () => {
+  fake.store.simple('admin-user@inbox.test', 'Your code', 'Code 111111');
+  await expect(waitForMessage(mailpit({ url: fake.url }), { to: 'user@inbox.test', timeout: 50, poll: 10 })).rejects.toThrow(
+    'No messages for that address at all.',
+  );
+});
+
 test('the timeout error lists what did arrive for the address', async () => {
   const adapter = mailpit({ url: fake.url });
   fake.store.simple('a@inbox.test', 'Welcome to Example', 'Hello', new Date('2026-12-05T10:06:00Z'));
