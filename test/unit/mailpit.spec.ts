@@ -54,13 +54,18 @@ test('get returns the decoded text and HTML parts', async () => {
   expect(m.date.toISOString()).toBe('2026-12-05T11:30:00.000Z');
 });
 
-test('clear by recipient deletes through the search endpoint, clear() deletes all', async () => {
+test('clear by recipient deletes that address only, by ID; clear() deletes all', async () => {
   fake.store.simple('a@inbox.test', 'A', 'x');
+  fake.store.simple('ba@inbox.test', 'BA', 'x');
   fake.store.simple('b@inbox.test', 'B', 'x');
   const adapter = mailpit({ url: fake.url });
-  await adapter.clear({ to: 'a@inbox.test' });
-  expect(fake.store.messages.map((m) => m.parsed.subject)).toEqual(['B']);
-  expect(fake.requests.at(-1)).toMatchObject({ method: 'DELETE', url: '/api/v1/search?query=addressed%3A%22a%40inbox.test%22' });
+  await adapter.clear({ to: 'A@inbox.test' });
+  expect(fake.store.messages.map((m) => m.parsed.subject)).toEqual(['BA', 'B']);
+  expect(fake.requests.at(-1)).toMatchObject({ method: 'DELETE', url: '/api/v1/messages', body: '{"IDs":["msg1"]}' });
+  const before = fake.requests.length;
+  await adapter.clear({ to: 'nobody@inbox.test' });
+  expect(fake.requests.slice(before).map((r) => r.method)).toEqual(['GET']);
+  expect(fake.store.messages).toHaveLength(2);
   await adapter.clear();
   expect(fake.store.messages).toEqual([]);
   expect(fake.requests.at(-1)).toMatchObject({ method: 'DELETE', url: '/api/v1/messages', body: '' });

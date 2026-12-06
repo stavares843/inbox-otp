@@ -29,11 +29,12 @@ const addresses = (m: Omit<MailpitSummary, 'Created'>) =>
 
 // to: matches the To header only; addressed: also covers Cc and Bcc (and From, which the wait loop filters out). Mailpit 1.18+.
 const search = (to: string) => encodeURIComponent(`addressed:"${to}"`);
+const CLEAR_PAGE = 250;
 
 /**
  * Mailpit. `url` defaults to `MAILPIT_URL`, then `http://localhost:8025`.
  * Lists through `GET /api/v1/messages` and `GET /api/v1/search?query=addressed:"..."`, reads through
- * `GET /api/v1/message/{ID}` (which marks it read) and deletes through `DELETE /api/v1/search` or `/api/v1/messages`.
+ * `GET /api/v1/message/{ID}` (which marks it read) and deletes through `DELETE /api/v1/messages`, by ID for one address.
  */
 export function mailpit(options: HttpAdapterOptions = {}): MailAdapter {
   const http = httpClient('Mailpit', options.url ?? env('MAILPIT_URL') ?? 'http://localhost:8025', options);
@@ -63,8 +64,17 @@ export function mailpit(options: HttpAdapterOptions = {}): MailAdapter {
       };
     },
     async clear(filter = {}): Promise<void> {
-      if (filter.to) await http.send('DELETE', `/api/v1/search?query=${search(filter.to)}`);
-      else await http.send('DELETE', '/api/v1/messages');
+      if (!filter.to) return http.send('DELETE', '/api/v1/messages');
+      // Search is a substring match, so keep exact recipients only; an empty IDs list would delete everything.
+      const to = filter.to.toLowerCase();
+      const ids: string[] = [];
+      for (let start = 0; ; start += CLEAR_PAGE) {
+        const path = `/api/v1/search?query=${search(to)}&start=${start}&limit=${CLEAR_PAGE}`;
+        const page = (await http.json<{ messages?: MailpitSummary[] | null }>('GET', path)).messages ?? [];
+        ids.push(...page.filter((m) => addresses(m).some((a) => a.toLowerCase() === to)).map((m) => m.ID));
+        if (page.length < CLEAR_PAGE) break;
+      }
+      if (ids.length) await http.send('DELETE', '/api/v1/messages', { IDs: ids });
     },
   };
 }

@@ -221,7 +221,7 @@ object of that shape as `adapter` to read from somewhere else.
 
 | Adapter | Reads | Notes |
 | --- | --- | --- |
-| `mailpit({ url?, auth?, headers? })` | `GET /api/v1/search?query=addressed:"..."`, `GET /api/v1/message/{ID}` | Default `url` is `MAILPIT_URL`, then `http://localhost:8025`. Needs Mailpit 1.18 or later. Finds the address in To, Cc or Bcc. Reading a message marks it read. Clears with `DELETE /api/v1/search`. [API reference](https://mailpit.axllent.org/docs/api-v1/view.html) |
+| `mailpit({ url?, auth?, headers? })` | `GET /api/v1/search?query=addressed:"..."`, `GET /api/v1/message/{ID}` | Default `url` is `MAILPIT_URL`, then `http://localhost:8025`. Needs Mailpit 1.18 or later. Finds the address in To, Cc or Bcc. Reading a message marks it read. Clears one address by ID through `DELETE /api/v1/messages`, leaving addresses that merely contain it. [API reference](https://mailpit.axllent.org/docs/api-v1/view.html) |
 | `mailhog({ url?, auth?, headers? })` | `GET /api/v2/search?kind=to`, `GET /api/v1/messages/{id}` | Default `url` is `MAILHOG_URL`, then `http://localhost:8025`. Parses the raw MIME source. [API v2](https://github.com/mailhog/MailHog/blob/master/docs/APIv2.md) |
 | `imap({ host, port?, secure?, auth, mailbox?, limit?, client? })` | IMAP `SEARCH TO`, `FETCH` | Needs `npm install --save-dev imapflow`. Port 993 with TLS by default, `INBOX` by default. One connection per call. |
 
