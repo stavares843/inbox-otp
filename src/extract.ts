@@ -346,6 +346,7 @@ export function extractLinks(source: Source, options: LinkOptions = {}): string[
 const ACTION = /verif|confirm|activat|reset|password|magic|sign[-_ ]?in|log[-_ ]?in|auth|token|invit|accept|validat|otp|\bcode\b|continue|get started/i;
 const NOISE =
   /unsubscribe|opt[-_ ]?out|preferences|privacy|terms|\bhelp\b|support|facebook|twitter|\/\/(?:www\.)?x\.com|linkedin|instagram|youtube|tiktok|in (?:your |a |the )?browser|web ?version|view online/i;
+const OPT_OUT = /unsubscribe|opt[-_ ]?out/i;
 
 /**
  * The link the message is about. With `match`, the first link that matches. Without, the link whose
@@ -357,7 +358,8 @@ export function extractLink(source: Source, options: LinkOptions = {}): string |
   if (options.match !== undefined) return found[0]?.url ?? null;
   let best: { url: string; score: number } | undefined;
   for (const { url, text } of found) {
-    if (NOISE.test(url) || NOISE.test(text)) continue;
+    // The query of an action link can carry any page (?next=/settings/privacy); only opt-outs count there.
+    if (NOISE.test(text) || NOISE.test(url.replace(/[?#].*$/s, '')) || OPT_OUT.test(url)) continue;
     const s = (ACTION.test(text) ? 2 : 0) + (ACTION.test(url) ? 2 : 0);
     if (!best || s > best.score) best = { url, score: s };
   }

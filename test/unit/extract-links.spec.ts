@@ -89,6 +89,13 @@ test.describe('links in strings', () => {
     const html = '<a href="https://x.test/"><img alt="logo"></a><p>Hi</p><a href="https://x.test/e/abc123">Confirm my email</a>';
     expect(extractLink(html)).toBe('https://x.test/e/abc123');
   });
+
+  test('an action link is kept when only its query mentions a skipped word', () => {
+    const verify = 'https://app.test/verify?token=abc&next=%2Fsettings%2Fprivacy';
+    expect(extractLink(`<a href="${verify}">Verify your email</a>`)).toBe(verify);
+    expect(extractLink('<a href="https://x.test/u?action=unsubscribe&id=1">Click here</a>')).toBeNull();
+    expect(extractLink('<a href="https://x.test/email/preferences?token=abc">Manage</a>')).toBeNull();
+  });
 });
 
 test.describe('unwrapTrackingUrl', () => {

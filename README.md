@@ -204,7 +204,9 @@ rendered to text if the text part has no code.
 - `extractLinks` returns every link in order. `extractLink` with `match`
   returns the first match; without, the link whose text or URL reads like an
   action (verify, confirm, reset, sign in, magic, token, invite...), skipping
-  unsubscribe, preferences, legal, help and social links.
+  unsubscribe, preferences, legal, help and social links. Those words count in
+  the link text, host and path; in the query string only unsubscribe and opt-out
+  do, so `/verify?token=...&next=/settings/privacy` is still the action link.
 - `unwrap: true` replaces click-tracking redirects by their target before
   matching: Google `/url?q=` and Outlook Safe Links, and any URL on a
   click/track/redirect-style path whose `url`, `u`, `q`, `target`, `redirect`,
