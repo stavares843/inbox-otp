@@ -84,8 +84,10 @@ const KEYWORD =
   /(?:code\b|c[oó]digo|codice|\botp\b|\bpin\b|one[- ]time|verif\p{L}*|confirm\p{L}*|security|sign[- ]?in|log[- ]?in|\b2fa\b|\bmfa\b|\btoken\b|passwor[dt])/giu;
 // A label right before the number that makes it something other than a one-time code.
 const NOT_A_CODE =
-  /(?:\b(?:order|invoice|receipt|account|customer|reference|ref|ticket|case|tracking|booking|member(?:ship)?|transaction|suite|unit|apt|floor|room|flight|serial|model|company|registration|iban|card|ending)|(?:post|zip|postal|area|country|bar|promo|discount|coupon|voucher)[ \t]*code)(?:[ \t]*(?:no\.?|nr\.?|number|num|id|#))?[ \t]*[:#]?[ \t]*$/iu;
+  /(?:\b(?:order|invoice|receipt|account|customer|reference|ref|ticket|case|tracking|booking|member(?:ship)?|transaction|suite|unit|apt|floor|room|flight|serial|model|company|registration|iban|card|ending(?:[ \t]+(?:in|with))?)|(?:post|zip|postal|area|country|bar|promo|discount|coupon|voucher)[ \t]*code)(?:[ \t]*(?:no\.?|nr\.?|number|num|id|#))?[ \t]*[:#]?[ \t]*$/iu;
 const PHONE = /(?:phone|tel|telephone|call|fax|mobile|cell|whatsapp|sms|text us)\b[^\n\d]{0,12}$/iu;
+// The visible end of a masked card or account number: "**** 4821", "•••• 4821", "xxxx 4821".
+const MASKED = /(?:[*•●]{2,}|\bx{3,})[ \t-]*$/iu;
 const CURRENCY_BEFORE = /(?:[$€£¥₹]|\b(?:usd|eur|gbp|brl|chf|jpy|cad|aud|r\$))\s?$/iu;
 const UNIT_AFTER =
   /^\s?(?:[$€£¥₹%]|(?:usd|eur|gbp|brl|chf|dollars?|euros?|pounds?|px|kb|mb|gb|ms|km|mi|kg|lbs?|points?|pts|years?|items?|people|users)\b)/iu;
@@ -116,7 +118,7 @@ function firstMatchStart(re: RegExp, s: string): number {
 function score(text: string, start: number, end: number, code: string, opts: CodeOptions): number | null {
   const before = text.slice(Math.max(0, start - 80), start);
   const after = text.slice(end, end + 40);
-  if (PHONE.test(before) || CURRENCY_BEFORE.test(before) || UNIT_AFTER.test(after)) return null;
+  if (PHONE.test(before) || MASKED.test(before) || CURRENCY_BEFORE.test(before) || UNIT_AFTER.test(after)) return null;
   let s = 1;
   const kwEnd = lastMatchEnd(KEYWORD, before);
   const kwAfter = firstMatchStart(KEYWORD, after);

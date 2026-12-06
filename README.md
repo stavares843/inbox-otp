@@ -185,7 +185,8 @@ rendered to text if the text part has no code.
   percentages; dates and times (`05/12/2026`, `13:44`); phone numbers (`+44 20
   7946 0958`, `555 0100`, a number after "call" or "phone"); numbers labelled
   as something else (order, invoice, account, ticket, booking, zip or postal
-  code, IBAN or card ending...); and years 1900-2099 unless a code word sits
+  code, IBAN, card ending in...); the end of a masked card number (`**** 4821`,
+  `•••• 4821`); and years 1900-2099 unless a code word sits
   right before them (`Your code is 2024`), so `© 2026` in a footer is never a
   code and the HTML part is read instead.
 - `alphanumeric: true` also accepts upper-case codes that mix letters and
