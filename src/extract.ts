@@ -89,7 +89,9 @@ const PHONE = /(?:phone|tel|telephone|call|fax|mobile|cell|whatsapp|sms|text us)
 const CURRENCY_BEFORE = /(?:[$€£¥₹]|\b(?:usd|eur|gbp|brl|chf|jpy|cad|aud|r\$))\s?$/iu;
 const UNIT_AFTER =
   /^\s?(?:[$€£¥₹%]|(?:usd|eur|gbp|brl|chf|dollars?|euros?|pounds?|px|kb|mb|gb|ms|km|mi|kg|lbs?|points?|pts|years?|items?|people|users)\b)/iu;
-const BAD_PREV = /[\p{L}\p{N}_+#$€£¥₹@/\\.=&?%-]/u;
+// What may sit between a code word and a year that is the code: punctuation and one short word ("Your code is 2024").
+const YEAR_AFTER_KEYWORD = /^(?=[^©]{0,12}$)[^\p{L}\p{N}]*(?:\p{L}{1,3}[^\p{L}\p{N}]*)?$/u;
+const BAD_PREV =/[\p{L}\p{N}_+#$€£¥₹@/\\.=&?%-]/u;
 const BAD_NEXT = /[\p{L}\p{N}_%$€£¥₹@/\\=&]/u;
 
 interface Candidate {
@@ -126,7 +128,7 @@ function score(text: string, start: number, end: number, code: string, opts: Cod
   const line = text.slice(lineStart, lineEnd < 0 ? text.length : lineEnd).trim();
   const alone = line.length === end - start;
   if (alone) s += 4;
-  if (/^(?:19|20)\d\d$/.test(code)) s -= 8;
+  if (/^(?:19|20)\d\d$/.test(code) && !(kwEnd >= 0 && YEAR_AFTER_KEYWORD.test(before.slice(kwEnd)))) return null;
   if (code.length === 6) s += 1;
   const nearWord = kwEnd >= 0 || kwAfter >= 0;
   if (!nearWord && !alone && opts.length === undefined) return null;

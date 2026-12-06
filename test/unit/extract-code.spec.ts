@@ -50,6 +50,8 @@ test.describe('extractCode on strings', () => {
     ['alone on its line, no code word', 'Hello!\n\n  884421  \n\nSee you soon', '884421'],
     ['prefers the number near the code word', 'Ticket 555123 was updated. Your login code is 908172.', '908172'],
     ['skips a year next to the code word', 'In 2026 your sign-in code is 778899', '778899'],
+    ['skips a copyright year a line below the code word', 'Your verification code is below.\n\n© 2026 Example', null],
+    ['skips a copyright year alone on its line', 'Sign in to Example\n\nCopyright 2026', null],
     ['skips a price', 'Pay $1299 now. Code: 4410', '4410'],
     ['skips a price with a currency code', 'Total EUR 4999. Verification code 3141', '3141'],
     ['skips a percentage', 'Save 2500% today with code 6767', '6767'],
@@ -74,10 +76,13 @@ test.describe('extractCode on strings', () => {
 
   test('a year is still a code when the code word is right before it', () => {
     expect(extractCode('Your code: 2024')).toBe('2024');
+    expect(extractCode('Seu código é 2024')).toBe('2024');
+    expect(extractCode('Your code:\n\n2024\n')).toBe('2024');
   });
 
   test('prefers the text part, falls back to HTML', () => {
     expect(extractCode({ text: 'Welcome!', html: '<p>Code: <b>373737</b></p>' })).toBe('373737');
+    expect(extractCode({ text: 'Your code is below.\n\n© 2026 Example', html: '<p>Code: <b>373737</b></p>' })).toBe('373737');
     expect(extractCode({ text: 'Code 121212', html: '<p>Code: <b>373737</b></p>' })).toBe('121212');
   });
 });
