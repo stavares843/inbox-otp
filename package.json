@@ -1,0 +1,109 @@
+{
+  "name": "inbox-otp",
+  "version": "0.1.0",
+  "description": "Free, local email testing for end-to-end tests: wait for the sign-in, reset or verification email a test triggered and pull the one-time code or link out of it. Mailpit, MailHog and IMAP; Playwright fixture and Cypress commands",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./playwright": {
+      "import": {
+        "types": "./dist/playwright.d.mts",
+        "default": "./dist/playwright.mjs"
+      },
+      "require": {
+        "types": "./dist/playwright.d.ts",
+        "default": "./dist/playwright.js"
+      }
+    },
+    "./cypress": {
+      "import": {
+        "types": "./dist/cypress.d.mts",
+        "default": "./dist/cypress.mjs"
+      },
+      "require": {
+        "types": "./dist/cypress.d.ts",
+        "default": "./dist/cypress.js"
+      }
+    },
+    "./cypress/plugin": {
+      "import": {
+        "types": "./dist/cypress-plugin.d.mts",
+        "default": "./dist/cypress-plugin.mjs"
+      },
+      "require": {
+        "types": "./dist/cypress-plugin.d.ts",
+        "default": "./dist/cypress-plugin.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "email",
+    "otp",
+    "one-time-code",
+    "magic-link",
+    "e2e",
+    "testing",
+    "playwright",
+    "cypress",
+    "mailpit",
+    "mailhog",
+    "imap"
+  ],
+  "license": "MIT",
+  "author": "Sara Tavares",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stavares843/inbox-otp.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prebuild": "node scripts/clean.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck:cypress": "tsc -p test/cypress/tsconfig.json",
+    "pretest": "npm run build",
+    "test": "playwright test",
+    "pretest:cypress": "npm run build",
+    "test:cypress": "node test/cypress/run.js",
+    "site": "node test/site/server.js",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0",
+    "cypress": ">=12.0.0",
+    "imapflow": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    },
+    "cypress": {
+      "optional": true
+    },
+    "imapflow": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "cypress": "^16.4.0",
+    "typescript": "^6.0.3"
+  }
+}
