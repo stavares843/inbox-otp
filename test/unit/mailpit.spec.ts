@@ -24,7 +24,18 @@ test('list searches by recipient and maps the summary', async () => {
       date: new Date('2026-12-05T09:14:03Z'),
     },
   ]);
-  expect(fake.requests[0]!.url).toBe('/api/v1/search?query=to%3A%22test-user%40inbox.test%22&limit=50');
+  expect(fake.requests[0]!.url).toBe('/api/v1/search?query=addressed%3A%22test-user%40inbox.test%22&limit=50');
+});
+
+test('a recipient in Cc or Bcc is found, as Mailpit searches to: in the To header only', async () => {
+  const raw = (to: string, cc: string, bcc: string, subject: string) =>
+    ['From: app@x.test', `To: ${to}`, `Cc: ${cc}`, `Bcc: ${bcc}`, `Subject: ${subject}`, '', 'Code 123456'].join('\r\n');
+  fake.store.add(raw('boss@inbox.test', 'me@inbox.test', 'x@inbox.test', 'Copied'));
+  fake.store.add(raw('boss@inbox.test', 'y@inbox.test', 'me@inbox.test', 'Blind'));
+  const adapter = mailpit({ url: fake.url });
+  expect((await adapter.list({ to: 'me@inbox.test' })).map((m) => m.subject).sort()).toEqual(['Blind', 'Copied']);
+  expect(fake.requests[0]!.url).toBe('/api/v1/search?query=addressed%3A%22me%40inbox.test%22&limit=50');
+  expect((await waitForMessage(adapter, { to: 'me@inbox.test', subject: 'Copied', timeout: 100 })).subject).toBe('Copied');
 });
 
 test('list without a recipient reads the whole mailbox', async () => {
@@ -49,7 +60,7 @@ test('clear by recipient deletes through the search endpoint, clear() deletes al
   const adapter = mailpit({ url: fake.url });
   await adapter.clear({ to: 'a@inbox.test' });
   expect(fake.store.messages.map((m) => m.parsed.subject)).toEqual(['B']);
-  expect(fake.requests.at(-1)).toMatchObject({ method: 'DELETE', url: '/api/v1/search?query=to%3A%22a%40inbox.test%22' });
+  expect(fake.requests.at(-1)).toMatchObject({ method: 'DELETE', url: '/api/v1/search?query=addressed%3A%22a%40inbox.test%22' });
   await adapter.clear();
   expect(fake.store.messages).toEqual([]);
   expect(fake.requests.at(-1)).toMatchObject({ method: 'DELETE', url: '/api/v1/messages', body: '' });

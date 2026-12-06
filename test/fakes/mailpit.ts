@@ -16,8 +16,8 @@ function summary(m: StoredMessage) {
     From: address(m.parsed.from),
     To: recipients(m, 'to'),
     Cc: recipients(m, 'cc'),
-    Bcc: [],
-    ReplyTo: [],
+    Bcc: recipients(m, 'bcc'),
+    ReplyTo: recipients(m, 'reply-to'),
     Subject: m.parsed.subject,
     Created: m.created.toISOString(),
     Username: '',
@@ -41,12 +41,13 @@ function list(store: Store, messages: StoredMessage[], start: number, limit: num
   };
 }
 
-// Supports the one filter the adapter sends: to:"address".
+// As internal/storage/search.go: to: is a substring match on the To header only, addressed: on From, To, Cc, Bcc and Reply-To.
 function search(store: Store, query: string): StoredMessage[] {
-  const m = /^to:"([^"]+)"$/.exec(query.trim());
+  const m = /^(to|addressed):"([^"]+)"$/.exec(query.trim());
   if (!m) throw new Error(`fake Mailpit: unsupported query ${query}`);
-  const to = m[1]!.toLowerCase();
-  return store.newestFirst().filter((s) => [...recipients(s, 'to'), ...recipients(s, 'cc')].some((a) => a.Address.toLowerCase().includes(to)));
+  const term = m[2]!.toLowerCase();
+  const fields = m[1] === 'to' ? ['to'] : ['from', 'to', 'cc', 'bcc', 'reply-to'];
+  return store.newestFirst().filter((s) => fields.some((f) => recipients(s, f).some((a) => a.Address.toLowerCase().includes(term))));
 }
 
 export function startMailpit(): Promise<FakeServer> {

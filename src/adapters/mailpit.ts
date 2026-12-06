@@ -27,11 +27,12 @@ interface MailpitMessage extends Omit<MailpitSummary, 'Created'> {
 const addresses = (m: Omit<MailpitSummary, 'Created'>) =>
   [...(m.To ?? []), ...(m.Cc ?? []), ...(m.Bcc ?? [])].map((a) => a.Address);
 
-const search = (to: string) => encodeURIComponent(`to:"${to}"`);
+// to: matches the To header only; addressed: also covers Cc and Bcc (and From, which the wait loop filters out). Mailpit 1.18+.
+const search = (to: string) => encodeURIComponent(`addressed:"${to}"`);
 
 /**
  * Mailpit. `url` defaults to `MAILPIT_URL`, then `http://localhost:8025`.
- * Lists through `GET /api/v1/messages` and `GET /api/v1/search?query=to:"..."`, reads through
+ * Lists through `GET /api/v1/messages` and `GET /api/v1/search?query=addressed:"..."`, reads through
  * `GET /api/v1/message/{ID}` (which marks it read) and deletes through `DELETE /api/v1/search` or `/api/v1/messages`.
  */
 export function mailpit(options: HttpAdapterOptions = {}): MailAdapter {
