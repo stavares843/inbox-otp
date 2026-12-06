@@ -34,7 +34,7 @@ test('the Cypress support entry loads outside Cypress and pulls in no adapter', 
 });
 
 test('the package ships only dist, README and LICENSE', () => {
-  const out = execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8' });
+  const out = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8' });
   const files: string[] = JSON.parse(out)[0].files.map((f: { path: string }) => f.path);
   expect(files.filter((f) => !f.startsWith('dist/')).sort()).toEqual(['LICENSE', 'README.md', 'package.json']);
   expect(files).toContain('dist/cypress-plugin.d.mts');
