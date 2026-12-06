@@ -8,6 +8,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['list'], ['github']] : 'list',
+  globalSetup: './test/e2e/global-setup.ts',
   projects: [
     { name: 'unit', testDir: 'test/unit' },
     {
