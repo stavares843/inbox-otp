@@ -1,4 +1,4 @@
-import { extractCode, extractLink, type CodeOptions, type LinkOptions } from './extract';
+import { extractCode, extractLink, stateless, type CodeOptions, type LinkOptions } from './extract';
 import type { MailAdapter, Message, MessageSummary } from './types';
 
 export interface WaitOptions {
@@ -26,7 +26,7 @@ function toTime(since: WaitOptions['since']): number | undefined {
 function subjectMatches(subject: string, want: WaitOptions['subject']): boolean {
   if (want === undefined) return true;
   if (typeof want === 'string') return subject.toLowerCase().includes(want.toLowerCase());
-  return new RegExp(want.source, want.flags.replace(/[gy]/g, '')).test(subject);
+  return stateless(want).test(subject);
 }
 
 function describe(options: WaitOptions): string {

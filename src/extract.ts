@@ -35,6 +35,11 @@ const NAMED: Record<string, string> = {
 
 const INVISIBLE = /[­​-‍⁠﻿]/g;
 
+/** A copy of a caller's pattern without `g` or `y`, so `test` and `exec` keep no `lastIndex` between calls. */
+export function stateless(re: RegExp): RegExp {
+  return new RegExp(re.source, re.flags.replace(/[gy]/g, ''));
+}
+
 /** Decodes named (common ones) and numeric HTML entities. */
 export function decodeEntities(s: string): string {
   return s.replace(/&(#[xX][0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);/g, (m, e: string) => {
@@ -187,7 +192,7 @@ function candidates(text: string, opts: CodeOptions): Candidate[] {
 export function extractCode(source: Source, options: CodeOptions = {}): string | null {
   for (const text of texts(source)) {
     if (options.pattern) {
-      const m = new RegExp(options.pattern.source, options.pattern.flags.replace(/[gy]/g, '')).exec(text);
+      const m = stateless(options.pattern).exec(text);
       if (m) return m[1] ?? m[0];
       continue;
     }
@@ -322,7 +327,7 @@ function matches(url: string, match: LinkOptions['match']): boolean {
   if (match === undefined) return true;
   if (typeof match === 'string') return url.includes(match);
   if (typeof match === 'function') return match(url);
-  return new RegExp(match.source, match.flags.replace(/[gy]/g, '')).test(url);
+  return stateless(match).test(url);
 }
 
 function links(source: Source, options: LinkOptions): FoundLink[] {
