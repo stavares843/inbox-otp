@@ -57,6 +57,13 @@ test('clear by recipient deletes one by one, clear() deletes all', async () => {
   expect(fake.requests.at(-1)).toMatchObject({ method: 'DELETE', url: '/api/v1/messages' });
 });
 
+test('clear by recipient leaves addresses that only contain it, as kind=to matches substrings', async () => {
+  fake.store.simple('a@inbox.test', 'A', 'x');
+  fake.store.simple('ba@inbox.test', 'BA', 'x');
+  await mailhog({ url: fake.url }).clear({ to: 'a@inbox.test' });
+  expect(fake.store.messages.map((m) => m.parsed.subject)).toEqual(['BA']);
+});
+
 test('an inbox waits for its link', async () => {
   const inbox = createInbox({ adapter: mailhog({ url: fake.url }), prefix: 'signup' });
   expect(inbox.address).toMatch(/^signup-[a-z0-9]+-[a-z0-9]{6}@inbox\.test$/);
