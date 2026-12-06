@@ -82,8 +82,7 @@
     "test": "playwright test",
     "pretest:cypress": "npm run build",
     "test:cypress": "node test/cypress/run.js",
-    "site": "node test/site/server.js",
-    "prepublishOnly": "npm test"
+    "site": "node test/site/server.js"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.40.0",
