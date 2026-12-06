@@ -77,6 +77,7 @@
   "scripts": {
     "prebuild": "node scripts/clean.js",
     "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "typecheck:cypress": "tsc -p test/cypress/tsconfig.json",
     "pretest": "npm run build",
     "test": "playwright test",
