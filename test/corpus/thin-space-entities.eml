@@ -1,0 +1,13 @@
+From: Example <auth@example.dev>
+To: test-user@inbox.test
+Subject: Verify your device
+Date: Sat, 05 Dec 2026 19:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p>Your verification code:</p>
+<p style=3D"font:700 28px monospace">9&#8203;1&#8203;8&thinsp;2&#8203;7&#8203;=
+0</p>
+<p>Or open <a href=3D'https://example.dev/verify?d=3D77&amp;c=3D918270&amp;=
+amp=3D1'>this link</a> on the same device.</p>

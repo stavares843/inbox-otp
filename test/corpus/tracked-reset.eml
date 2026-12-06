@@ -1,0 +1,37 @@
+From: Example Net <noreply@example.net>
+To: "Test User" <test-user@inbox.test>
+Subject: Reset your password
+Date: Sat, 05 Dec 2026 14:10:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==tracked=="
+
+--==tracked==
+Content-Type: text/plain; charset=us-ascii
+
+We received a request to reset your password.
+
+Reset your password: https://u123.ct.sendgrid.example/ls/click?upn=u001.Xyz-2BAbc-3D-3D
+
+This link expires in 60 minutes. If you did not ask for it, ignore this email.
+
+Unsubscribe (https://u123.ct.sendgrid.example/ls/click?upn=u001.Unsub-2B99).
+
+--==tracked==
+Content-Type: text/html; charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<a href=3D"https://click.esp.example/track/click?u=3Dhttps%3A%2F%2Fapp.example=
+.net%2F"><img src=3D"https://app.example.net/logo.png" alt=3D"Example Net"></a>
+<p>We received a request to reset your password.</p>
+<p><a class=3D"button" href=3D"https://mandrill.example/track/click/30112/app=
+.example.net?p=3DeyJwIjoie1widVwiOjksXCJ2XCI6MSxcInVybFwiOlwiaHR0cHM6XFwvXF=
+wvYXBwLmV4YW1wbGUubmV0XFwvcmVzZXQtcGFzc3dvcmQ_dG9rZW49cjdLcTkyeExtUCZ1aWQ9=
+MTg0MlwiLFwiaWRcIjpcImFiMTJcIn0ifQ">Reset password</a></p>
+<p>This link expires in 60 minutes.</p>
+<p style=3D"font-size:11px"><a href=3D"https://click.esp.example/track/clic=
+k?u=3Dhttps%3A%2F%2Fapp.example.net%2Funsubscribe%3Fid%3D9">Unsubscribe</a>=
+ &middot; <a href=3D"https://click.esp.example/track/click?u=3Dhttps%3A%2F%2F=
+twitter.com%2Fexample">Twitter</a></p>
+</body></html>
+--==tracked==--

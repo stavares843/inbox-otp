@@ -1,0 +1,21 @@
+From: Example Bank <security@bank.example>
+To: test-user@inbox.test
+Subject: Your one-time passcode
+Date: Sat, 05 Dec 2026 15:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body>
+<p>Use the passcode below to approve the payment of &euro;1.250,00 to ACME GmbH (IBAN ending 4821).</p>
+<table cellpadding="0" cellspacing="8"><tr>
+  <td class="digit">5</td>
+  <td class="digit">0</td>
+  <td class="digit">9</td>
+  <td class="digit">3</td>
+  <td class="digit">7</td>
+  <td class="digit">6</td>
+</tr></table>
+<p>Never share this passcode. We will never call you to ask for it.</p>
+<p>Example Bank plc, registered in England no. 01234567. &copy; 2026</p>
+</body></html>

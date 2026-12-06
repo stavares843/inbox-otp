@@ -1,0 +1,21 @@
+Return-Path: <no-reply@accounts.example.com>
+From: Example Accounts <no-reply@accounts.example.com>
+To: test-user@inbox.test
+Subject: Your sign-in code
+Date: Sat, 05 Dec 2026 09:14:02 +0000
+Message-ID: <a1b2c3@accounts.example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hi there,
+
+Someone (hopefully you) is trying to sign in to your account from Chrome on
+macOS at 09:14 UTC on 05/12/2026.
+
+Your verification code is 482913. It expires in 10 minutes.
+
+If this wasn't you, call us on +1 (555) 010-0199 or reply to this email.
+
+Example Inc., 500 Market Street, Suite 2100, San Francisco, CA 94107
+(c) 2026 Example Inc.

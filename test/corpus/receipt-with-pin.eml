@@ -1,0 +1,49 @@
+From: Shop <orders@shop.example.com>
+To: test-user@inbox.test
+Subject: Order #483920 confirmed - pickup PIN inside
+Date: Sat, 05 Dec 2026 13:45:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-001"
+
+--mixed-001
+Content-Type: multipart/alternative; boundary="alt-002"
+
+--alt-002
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
+
+Thanks for your order!
+
+Order number: 483920
+Placed on 05.12.2026 at 13:44
+
+1 x Wireless headphones      =8099.00
+2 x USB-C cable (2 m)        =8018.50
+Shipping                     $4.99
+Total                        USD 1299.00
+You saved 25% on this order. 1500 points added to your account.
+
+Show this pickup PIN at the counter: 7391
+
+Questions? Call 1-800-555-0123 or text us at 555 0147.
+Shop Ltd, 2200 Commerce Way, Austin, TX 78701. Since 1998.
+--alt-002
+Content-Type: text/html; charset=windows-1252
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>Thanks for your order!</p>
+<table><tr><td>Order number</td><td>#483920</td></tr>
+<tr><td>Total</td><td>$1,299.00</td></tr></table>
+<p>Show this pickup PIN at the counter: <b>7391</b></p>
+</body></html>
+--alt-002--
+
+--mixed-001
+Content-Type: application/pdf; name="invoice-2026-483920.pdf"
+Content-Disposition: attachment; filename="invoice-2026-483920.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJcOkw7zDtsOfCjIgMCBvYmoKPDwvTGVuZ3RoIDMgMCBSPj4Kc3RyZWFtCjEyMzQ1
+Ng==
+--mixed-001--

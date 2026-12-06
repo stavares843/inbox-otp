@@ -1,0 +1,31 @@
+From: Example Weekly <news@example.com>
+To: test-user@inbox.test
+Subject: The 2026 year in review: 12 features, 3500 customers
+Date: Sat, 05 Dec 2026 17:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary=nl
+
+--nl
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+2026 in review
+
+This year 3500 customers joined us. Plans start at $1499 per year or €129/month.
+Save 20% with the promo code WINTER2026 until 31/12/2026.
+Join the webinar on 12 January 2027 at 10:00, or call +44 20 7946 0958.
+Our office: 221B Baker Street, London NW1 6XE. Order support: 0207 946 0000.
+
+Read online: https://example.com/newsletter/2026-review?utm_source=email&utm_medium=newsletter
+Unsubscribe: https://example.com/unsubscribe?u=4471
+--nl
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<h1>2026 in review</h1>
+<p>This year 3500 customers joined us. Plans start at <b>$1499</b> per year.</p>
+<p>Save 20% with the promo code <b>WINTER2026</b> until 31/12/2026.</p>
+<p><a href="https://example.com/newsletter/2026-review?utm_source=email&amp;utm_medium=newsletter">Read online</a>
+| <a href="https://example.com/unsubscribe?u=4471">Unsubscribe</a></p>
+</body></html>
+--nl--

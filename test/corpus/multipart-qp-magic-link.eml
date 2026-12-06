@@ -1,0 +1,41 @@
+From: Example App <login@example.app>
+To: test-user@inbox.test
+Subject: =?UTF-8?Q?Your_magic_link_=E2=9C=A8?=
+Date: Sat, 05 Dec 2026 11:30:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1_7f3c9a"
+
+This is a multi-part message in MIME format.
+
+--b1_7f3c9a
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi Ana,
+
+Click the link below to sign in. It works once and expires in 20 minutes.
+
+https://example.app/auth/magic?token=3Dq8Zr2LmX0pT7vKcY4wN9sJ&email=3Dtest-=
+user%40inbox.test
+
+Didn=E2=80=99t ask for this? You can ignore this email.
+
+Unsubscribe: https://example.app/settings/notifications
+--b1_7f3c9a
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body style=3D"font-family:sans-serif">
+<p>Hi Ana,</p>
+<p>Click the button below to sign in. It works once and expires in 20 minute=
+s.</p>
+<p><a href=3D"https://example.app/auth/magic?token=3Dq8Zr2LmX0pT7vKcY4wN9sJ&a=
+mp;email=3Dtest-user%40inbox.test" style=3D"background:#4f46e5;color:#fff;p=
+adding:12px 20px">Sign in to Example</a></p>
+<p style=3D"color:#888">Or paste this into your browser: https://example.app=
+/auth/magic?token=3Dq8Zr2LmX0pT7vKcY4wN9sJ&amp;email=3Dtest-user%40inbox.te=
+st</p>
+<p><a href=3D"https://example.app/help">Help</a> =C2=B7 <a href=3D"https://=
+example.app/settings/notifications">Unsubscribe</a></p>
+</body></html>
+--b1_7f3c9a--

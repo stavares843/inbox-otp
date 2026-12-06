@@ -1,0 +1,33 @@
+From: "Example" <hello@mail.example.org>
+To: <test-user@inbox.test>
+Subject: Confirm your email address
+Date: Sat, 05 Dec 2026 10:00:00 +0100
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Confirm 2026</title>
+  <style>.code { letter-spacing: 6px; font-size: 32px; } /* 123456 in a comment */</style>
+</head>
+<body>
+  <div style="display:none">Your code is inside. Welcome!</div>
+  <table role="presentation" width="100%">
+    <tr><td><img src="https://cdn.example.org/logo-2x.png" width="120" height="40" alt="Example"></td></tr>
+    <tr><td>
+      <h1>Confirm your email</h1>
+      <p>Enter this code to finish creating your account:</p>
+      <div class="code">
+        730&nbsp;114
+      </div>
+      <p>The code is valid for 15 minutes.</p>
+    </td></tr>
+    <tr><td style="color:#999">
+      Example Ltd &middot; 1200 Harbour Road &middot; Dublin D02 X285 &middot; Company no. 654321
+      <br>&copy; 2026 Example Ltd. <a href="https://mail.example.org/unsubscribe?u=99">Unsubscribe</a>
+    </td></tr>
+  </table>
+</body>
+</html>
