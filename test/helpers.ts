@@ -2,6 +2,7 @@ import fs = require('node:fs');
 import path = require('node:path');
 import http = require('node:http');
 import type { AddressInfo } from 'node:net';
+import { test as base } from '@playwright/test';
 import { parseMessage, type ParsedMessage } from 'inbox-otp';
 
 export function eml(name: string): Buffer {
@@ -80,4 +81,15 @@ export async function startFake(handler: Handler): Promise<FakeServer> {
     requests,
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   };
+}
+
+/** `test` with a `fake` fixture: a fresh fake server per test, closed after it. */
+export function testWithFake(start: () => Promise<FakeServer>) {
+  return base.extend<{ fake: FakeServer }>({
+    fake: async ({}, use) => {
+      const server = await start();
+      await use(server);
+      await server.close();
+    },
+  });
 }
