@@ -302,9 +302,7 @@ export function unwrapTrackingUrl(href: string): string | undefined {
     let decoded = segment;
     try {
       decoded = decodeURIComponent(segment);
-    } catch {
-      // keep the raw segment
-    }
+    } catch {}
     const target = decodeTarget(decoded);
     if (target) return target;
   }
