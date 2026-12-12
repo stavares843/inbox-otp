@@ -305,6 +305,13 @@ own name.
   `CYPRESS_INSTALL_BINARY=0` before `npm install` to skip the binary when you
   only need the types.
 
+## Related tools
+
+- [playwright-cross-tab](https://github.com/stavares843/playwright-cross-tab): act in one tab, check the other tabs update
+- [playwright-fake-media](https://github.com/stavares843/playwright-fake-media): give the browser a fake camera and microphone fed from a video file
+- [cookie-consent-check](https://github.com/stavares843/cookie-consent-check): prove nothing tracks before consent is given
+- [stale-skips](https://github.com/stavares843/stale-skips): find skipped tests whose blocking issue is already resolved
+
 ## License
 
 MIT
